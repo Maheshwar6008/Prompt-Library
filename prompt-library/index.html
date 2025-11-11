@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧪 Prompt Library</h1>
+    <p class="tagline">Simple, offline prompt library — save, preview, and delete prompts locally.</p>
+    <div class="io-toolbar" role="group" aria-label="Import/Export controls">
+      <button type="button" id="exportBtn" class="secondary-btn">Export</button>
+      <button type="button" id="importBtn" class="secondary-btn">Import</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden />
+      <div class="searchbar" role="search">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search title, content, or model…" aria-label="Search prompts" />
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Create Prompt</h2>
+      <form id="promptForm" novalidate>
+        <div class="field">
+          <label for="promptTitle">Title</label>
+          <input type="text" id="promptTitle" name="promptTitle" placeholder="e.g. Summarize Article" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="modelName">Model Name</label>
+          <input type="text" id="modelName" name="modelName" placeholder="e.g. gpt-4o" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="promptContent">Content</label>
+          <textarea id="promptContent" name="promptContent" placeholder="Write your prompt here..." required rows="6"></textarea>
+        </div>
+        <button type="submit" class="save-btn">Save Prompt</button>
+        <p class="form-hint" id="formHint" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <h2 id="library-title">Saved Prompts</h2>
+      <div id="emptyState" class="empty-state" hidden>
+        <p>No prompts saved yet. Add one using the form!</p>
+      </div>
+      <div id="promptList" class="card-grid" aria-live="polite" aria-busy="false"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Data stored locally via <code>localStorage</code>. Clearing browser storage will remove prompts.</small>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
